@@ -1,0 +1,174 @@
+#!/usr/bin/env bash
+# OpsPilot AI - Intelligent Startup Operations
+# Was made by Oleh Datsyk
+#
+# Double-click will usually open this in a text editor on macOS.
+# To run it, either:
+#   1. Open Terminal, cd into this folder, and run:  ./"Start App (Mac)"
+#   2. Or right-click this file -> Open With -> Terminal (if available)
+
+set -u
+cd "$(dirname "$0")"
+
+BOLD="\033[1m"
+RESET="\033[0m"
+GREEN="\033[0;32m"
+YELLOW="\033[0;33m"
+RED="\033[0;31m"
+
+echo "============================================================"
+echo -e "  ${BOLD}OpsPilot AI - Starting Up${RESET}"
+echo "  Intelligent Startup Operations"
+echo "  Was made by Oleh Datsyk"
+echo "============================================================"
+echo
+
+fail() {
+    echo
+    echo -e "${RED}[ERROR]${RESET} $1"
+    echo
+    echo "Press Enter to close this window..."
+    read -r _
+    exit 1
+}
+
+# ------------------------------------------------------------
+# 1. Confirm app.py exists
+# ------------------------------------------------------------
+if [ ! -f "app.py" ]; then
+    fail "app.py was not found in: $(pwd). Make sure this script sits next to app.py."
+fi
+
+# ------------------------------------------------------------
+# 2. Detect Python 3
+# ------------------------------------------------------------
+echo "[1/7] Checking for Python 3..."
+PYTHON_CMD=""
+if command -v python3 >/dev/null 2>&1; then
+    PYTHON_CMD="python3"
+elif command -v python >/dev/null 2>&1; then
+    if python -c 'import sys; sys.exit(0 if sys.version_info[0] == 3 else 1)' >/dev/null 2>&1; then
+        PYTHON_CMD="python"
+    fi
+fi
+
+if [ -z "$PYTHON_CMD" ]; then
+    fail "Python 3 was not found. Install it from https://www.python.org/downloads/ (or 'brew install python3') and try again."
+fi
+echo "      Found $($PYTHON_CMD --version)"
+echo
+
+# ------------------------------------------------------------
+# 3. Create / repair the virtual environment
+# ------------------------------------------------------------
+echo "[2/7] Checking virtual environment..."
+if [ ! -f "venv/bin/python3" ] && [ ! -f "venv/bin/python" ]; then
+    if [ -d "venv" ]; then
+        echo "      Removing broken/incomplete venv folder..."
+        rm -rf venv
+    fi
+    echo "      Creating a new virtual environment..."
+    "$PYTHON_CMD" -m venv venv || fail "Failed to create the virtual environment."
+    echo "      Virtual environment created."
+else
+    echo "      Existing virtual environment found."
+fi
+echo
+
+# ------------------------------------------------------------
+# 4. Activate venv and install dependencies
+# ------------------------------------------------------------
+echo "[3/7] Activating virtual environment..."
+# shellcheck disable=SC1091
+source venv/bin/activate || fail "Could not activate the virtual environment."
+echo
+
+echo "[4/7] Installing/updating dependencies from requirements.txt..."
+echo "      This may take a minute the first time..."
+python -m pip install --upgrade pip >/dev/null 2>&1
+if ! python -m pip install -r requirements.txt; then
+    fail "Failed to install one or more dependencies. Check your internet connection and try again."
+fi
+echo "      Dependencies installed."
+echo
+
+# ------------------------------------------------------------
+# 5. Create .env if missing
+# ------------------------------------------------------------
+echo "[5/7] Checking environment configuration..."
+if [ ! -f ".env" ]; then
+    if [ -f ".env.example" ]; then
+        cp ".env.example" ".env"
+        echo "      Created .env from .env.example."
+        echo
+        echo -e "      ${YELLOW}*** IMPORTANT ***${RESET}"
+        echo "      No AI API keys are configured yet. OpsPilot AI will still run,"
+        echo "      but AI-powered features will show \"not configured\" until you"
+        echo "      add at least one of OPENAI_API_KEY, ANTHROPIC_API_KEY, or"
+        echo "      GEMINI_API_KEY to the .env file in this folder."
+        echo
+    else
+        echo -e "      ${YELLOW}[WARNING]${RESET} .env.example not found - skipping .env creation."
+    fi
+else
+    echo "      .env file found."
+fi
+echo
+
+# ------------------------------------------------------------
+# 6. Start the server in the background
+# ------------------------------------------------------------
+echo "[6/7] Starting OpsPilot AI server on http://localhost:8000 ..."
+uvicorn app:app --host 0.0.0.0 --port 8000 --reload > opspilot_server.log 2>&1 &
+SERVER_PID=$!
+
+cleanup() {
+    echo
+    echo "Stopping OpsPilot AI server..."
+    kill "$SERVER_PID" 2>/dev/null
+}
+trap cleanup EXIT INT TERM
+
+# ------------------------------------------------------------
+# 7. Wait for the health endpoint, then open the browser
+# ------------------------------------------------------------
+echo "[7/7] Waiting for the server to become ready..."
+READY=0
+for i in $(seq 1 30); do
+    if curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:8000/api/health" 2>/dev/null | grep -q "200"; then
+        READY=1
+        break
+    fi
+    if ! kill -0 "$SERVER_PID" 2>/dev/null; then
+        break
+    fi
+    sleep 1
+done
+
+if [ "$READY" != "1" ]; then
+    echo
+    echo -e "${RED}[WARNING]${RESET} The server did not respond within 30 seconds."
+    echo "Check opspilot_server.log in this folder for error details."
+    tail -n 30 opspilot_server.log 2>/dev/null
+    echo
+    echo "Press Enter to close this window..."
+    read -r _
+    exit 1
+fi
+
+echo -e "      ${GREEN}Server is ready!${RESET}"
+echo
+echo "Opening OpsPilot AI in your browser..."
+open "http://localhost:8000" >/dev/null 2>&1 || true
+
+echo
+echo "============================================================"
+echo "  OpsPilot AI is running at http://localhost:8000"
+echo "  Keep this Terminal window open while you work."
+echo "  Press Ctrl+C here to stop the app."
+echo
+echo "  OpsPilot AI - Was made by Oleh Datsyk"
+echo "============================================================"
+echo
+
+wait "$SERVER_PID"

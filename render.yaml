@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: opspilot-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ANTHROPIC_MODEL
+        value: claude-sonnet-4-5-20250929
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.0-flash
+      - key: APP_NAME
+        value: OpsPilot AI
+      - key: DEFAULT_AI_PROVIDER
+        value: automatic
+      - key: AUTO_FALLBACK
+        value: "true"
+      - key: PYTHON_VERSION
+        value: 3.11.9

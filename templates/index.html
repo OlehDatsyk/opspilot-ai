@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ app_name }} - Intelligent Startup Operations</title>
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+<link rel="stylesheet" href="/static/css/style.css">
+<script src="/static/js/vendor/chart.umd.js"></script>
+</head>
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo">
+        <div class="logo-mark">OP</div>
+        <div>
+          <h1>{{ app_name }}</h1>
+          <p>Intelligent Startup Operations</p>
+        </div>
+      </div>
+    </div>
+    <ul class="nav-list" id="navList">
+      <li><div class="nav-link" data-page="dashboard"><span class="icon">&#9632;</span> Dashboard</div></li>
+      <li><div class="nav-link" data-page="tasks"><span class="icon">&#10003;</span> Tasks</div></li>
+      <li><div class="nav-link" data-page="projects"><span class="icon">&#9776;</span> Projects</div></li>
+      <li><div class="nav-link" data-page="team"><span class="icon">&#9787;</span> Team</div></li>
+      <li><div class="nav-link" data-page="meetings"><span class="icon">&#128197;</span> Meetings</div></li>
+      <li><div class="nav-link" data-page="goals"><span class="icon">&#127919;</span> Goals &amp; KPIs</div></li>
+      <li><div class="nav-link" data-page="risks"><span class="icon">&#9888;</span> Risks</div></li>
+      <li><div class="nav-link" data-page="ideas"><span class="icon">&#128161;</span> Ideas</div></li>
+      <li><div class="nav-link" data-page="ai-ops"><span class="icon">&#9889;</span> AI Operations</div></li>
+      <li><div class="nav-link" data-page="automations"><span class="icon">&#9881;</span> Automations</div></li>
+      <li><div class="nav-link" data-page="analytics"><span class="icon">&#128202;</span> Analytics</div></li>
+      <li><div class="nav-link" data-page="settings"><span class="icon">&#9881;&#65039;</span> Settings</div></li>
+    </ul>
+    <div class="sidebar-footer">
+      OpsPilot AI - Built by Oleh Datsyk
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="flex-gap">
+        <button class="icon-btn mobile-toggle" id="mobileToggle">&#9776;</button>
+        <h2 id="pageTitle">Dashboard</h2>
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn" id="assistantBtn" title="AI Business Assistant">&#129302;</button>
+        <button class="icon-btn" id="notifBtn" title="Notifications">
+          &#128276;
+          <span class="badge-dot" id="notifCount" style="display:none;">0</span>
+        </button>
+      </div>
+    </div>
+    <div class="content" id="content">
+      <!-- page content rendered by app.js -->
+    </div>
+  </div>
+
+</div>
+
+<div id="modalRoot"></div>
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+  window.APP_NAME = {{ app_name|tojson }};
+</script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>

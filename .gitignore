@@ -1,0 +1,41 @@
+# Environment / secrets
+.env
+*.env
+!.env.example
+
+# Python
+venv/
+env/
+ENV/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Database
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+*.db
+*.db-journal
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+
+# Build artifacts
+dist/
+build/
+*.zip
