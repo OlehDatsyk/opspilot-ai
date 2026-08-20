@@ -1,8 +1,8 @@
 # OpsPilot AI
 
-**Intelligent Startup Operations** — an AI-powered operations management platform for early-stage startups.
+**Intelligent Startup Operations** - an AI-powered operations management platform for early-stage startups.
 
-OpsPilot AI is a full-stack web application that helps a small team manage tasks, projects, people, meetings, goals/KPIs, risks, and business ideas, with AI woven directly into the operational workflow — not bolted on as a separate chatbot. Three independent AI providers (OpenAI, Anthropic Claude, and Google Gemini) power the platform's analysis features, with automatic, transparent fallback if one provider is unavailable.
+OpsPilot AI is a full-stack web application that helps a small team manage tasks, projects, people, meetings, goals/KPIs, risks, and business ideas, with AI woven directly into the operational workflow - not bolted on as a separate chatbot. Three independent AI providers (OpenAI, Anthropic Claude, and Google Gemini) power the platform's analysis features, with automatic, transparent fallback if one provider is unavailable.
 
 Built by **Oleh Datsyk** as Project 10 of an AI/Software Development portfolio.
 
@@ -20,25 +20,25 @@ This README is a quick overview. For everything else, see:
 ## Features
 
 - **Dashboard** with real, database-derived stats and live charts
-- **Task Management** with full CRUD and **AI Prioritize** (priority, urgency, effort estimate — accept or reject)
+- **Task Management** with full CRUD and **AI Prioritize** (priority, urgency, effort estimate - accept or reject)
 - **Project Management** with computed progress and **AI Project Review** (status, risks, delays, next actions)
 - **Team Management** with workload tracking and **AI Workload Analysis**
 - **Meeting Management** with **AI Meeting Analysis** (summary, decisions, action items) that auto-creates follow-up tasks
 - **Goals & KPIs** with automatic progress tracking and **AI KPI Analysis**
-- **Risk Management** with probability × impact scoring and **AI Risk Analysis**, auto-triggered on high-risk creation
+- **Risk Management** with probability x impact scoring and **AI Risk Analysis**, auto-triggered on high-risk creation
 - **Business Ideas** with 6-dimension **AI Idea Evaluation**
-- **AI Operations Center** — live provider status, one-click connectivity tests, recent AI call history (never exposes keys)
+- **AI Operations Center** - live provider status, one-click connectivity tests, recent AI call history (never exposes keys)
 - **AI Business Assistant** grounded in your real application data
-- **Automation Engine** — 5 real, executable workflows with a full audit log
+- **Automation Engine** - 5 real, executable workflows with a full audit log
 - **Analytics** and an internal **Notification** feed
 - **Settings** for default AI provider, fallback toggle, and app preferences
 
 ## Technology Stack
 
 **Backend:** Python 3.11+, FastAPI, Uvicorn, Pydantic, SQLAlchemy, python-dotenv, httpx
-**Frontend:** HTML5, CSS3, vanilla JavaScript (no build step, no Node.js) — Chart.js vendored locally
+**Frontend:** HTML5, CSS3, vanilla JavaScript (no build step, no Node.js) - Chart.js vendored locally
 **Database:** SQLite (auto-created on first run; swappable for Postgres via `DATABASE_URL`)
-**AI:** OpenAI API, Anthropic Claude API, Google Gemini API — called directly over HTTPS, no vendor SDKs
+**AI:** OpenAI API, Anthropic Claude API, Google Gemini API - called directly over HTTPS, no vendor SDKs
 
 Full architecture details, including the AI fallback logic and database schema, are in **[ARCHITECTURE.md](ARCHITECTURE.md)**.
 
@@ -47,7 +47,7 @@ Full architecture details, including the AI fallback logic and database schema, 
 **Windows:** double-click `Start App.bat`.
 **macOS:** in Terminal, run `chmod +x "Start App (Mac)" && ./"Start App (Mac)"`.
 
-Both scripts check Python, build a virtual environment, install dependencies, create `.env` from `.env.example` if missing, start the server, and open `http://localhost:8000` automatically. No AI keys are required to run the app — see **[INSTRUCTION.md](INSTRUCTION.md)** for full setup, key configuration, and Render deployment steps.
+Both scripts check Python, build a virtual environment, install dependencies, create `.env` from `.env.example` if missing, start the server, and open `http://localhost:8000` automatically. No AI keys are required to run the app - see **[INSTRUCTION.md](INSTRUCTION.md)** for full setup, key configuration, and Render deployment steps.
 
 ## Environment Variables
 
@@ -59,7 +59,7 @@ ANTHROPIC_API_KEY=
 GEMINI_API_KEY=
 ```
 
-**Never commit your real `.env` file to GitHub** — it's already excluded via `.gitignore`. Only `.env.example` (blank values) should ever be committed. Full key setup instructions and links to get each key are in **[INSTRUCTION.md](INSTRUCTION.md)**.
+**Never commit your real `.env` file to GitHub** - it's already excluded via `.gitignore`. Only `.env.example` (blank values) should ever be committed. Full key setup instructions and links to get each key are in **[INSTRUCTION.md](INSTRUCTION.md)**.
 
 ## Project Structure
 
@@ -79,10 +79,10 @@ ops-pilot-ai/
 
 ## Security
 
-- API keys are read only from environment variables — never hardcoded, never sent to the frontend, never logged
+- API keys are read only from environment variables - never hardcoded, never sent to the frontend, never logged
 - `.env` is git-ignored; only `.env.example` is committed
 - Errors shown to users are generic and safe; full tracebacks stay server-side only
 
 ## Credits
 
-**OpsPilot AI — Built by Oleh Datsyk**
+**OpsPilot AI - Built by Oleh Datsyk**

@@ -1,4 +1,4 @@
-# OpsPilot AI — API Documentation
+# OpsPilot AI - API Documentation
 
 All endpoints are served by the single FastAPI app in `app.py`. Interactive, always-up-to-date docs are also available once the app is running:
 
@@ -7,7 +7,7 @@ All endpoints are served by the single FastAPI app in `app.py`. Interactive, alw
 
 Base URL locally: `http://localhost:8000`. In production, your Render URL.
 
-All request/response bodies are JSON. All list endpoints return arrays directly (no pagination wrapper) unless noted. Errors return `{"detail": "<message>"}` with an appropriate HTTP status code — never a raw stack trace.
+All request/response bodies are JSON. All list endpoints return arrays directly (no pagination wrapper) unless noted. Errors return `{"detail": "<message>"}` with an appropriate HTTP status code - never a raw stack trace.
 
 ## Table of Contents
 
@@ -76,7 +76,7 @@ Returns all tasks, newest first.
 ```
 
 ### `PUT /api/tasks/{id}`
-Partial update — send only the fields you want to change. Setting `status` to `Completed` automatically stamps `completed_at`; changing it away from `Completed` clears that stamp.
+Partial update - send only the fields you want to change. Setting `status` to `Completed` automatically stamps `completed_at`; changing it away from `Completed` clears that stamp.
 
 ### `DELETE /api/tasks/{id}`
 ```json
@@ -124,7 +124,7 @@ Same partial-update / delete pattern as tasks. Deleting a project does not delet
 ```json
 { "name": "Ben Okafor", "role": "Lead Engineer", "email": "ben@startup.io", "skills": "Python, FastAPI", "workload": 85, "status": "Active" }
 ```
-`status`: `Active | Away | Inactive`. `workload` is a 0–100 integer percentage set manually or via AI Workload Analysis discussion.
+`status`: `Active | Away | Inactive`. `workload` is a 0-100 integer percentage set manually or via AI Workload Analysis discussion.
 
 ### `PUT /api/team/{id}` / `DELETE /api/team/{id}`
 
@@ -146,7 +146,7 @@ Same partial-update / delete pattern as tasks. Deleting a project does not delet
 ## Goals & KPIs
 
 ### `GET /api/goals`
-Each goal includes computed `progress` (`current_value / target * 100`, clamped 0–100).
+Each goal includes computed `progress` (`current_value / target * 100`, clamped 0-100).
 
 ### `POST /api/goals`
 ```json
@@ -160,13 +160,13 @@ Each goal includes computed `progress` (`current_value / target * 100`, clamped 
 ## Risks
 
 ### `GET /api/risks`
-Each risk includes computed `risk_score` (`probability × impact`) and `risk_level` (`Low` <5, `Medium` 5–9, `High` 10–16, `Critical` 17+).
+Each risk includes computed `risk_score` (`probability x impact`) and `risk_level` (`Low` <5, `Medium` 5-9, `High` 10-16, `Critical` 17+).
 
 ### `POST /api/risks`
 ```json
 { "title": "Key engineer dependency", "description": "...", "probability": 3, "impact": 4, "status": "Open", "owner": "Alice Chen", "mitigation_plan": "..." }
 ```
-`probability` and `impact` are 1–5. **If the resulting score is ≥ 10, the High-Risk Mitigation automation fires automatically** and populates `ai_analysis` on the returned/subsequent-fetched object.
+`probability` and `impact` are 1-5. **If the resulting score is ≥ 10, the High-Risk Mitigation automation fires automatically** and populates `ai_analysis` on the returned/subsequent-fetched object.
 
 ### `PUT /api/risks/{id}` / `DELETE /api/risks/{id}`
 
@@ -193,7 +193,7 @@ All AI action endpoints accept an optional `"provider"` field: `"automatic"` (de
 { "provider": "claude", "provider_label": "Claude", "fallback_used": true, "original_provider": "openai", "original_provider_label": "OpenAI", "...": "operation-specific fields" }
 ```
 
-On total failure they return **HTTP 502** with a clear `detail` message listing what each attempted provider reported — never a stack trace.
+On total failure they return **HTTP 502** with a clear `detail` message listing what each attempted provider reported - never a stack trace.
 
 ### `GET /api/ai/providers`
 Configuration status for all three providers (no secrets).
@@ -323,7 +323,7 @@ Returns runtime settings plus `providers` (same shape as `/api/ai/providers`).
 ```json
 { "app_name": "OpsPilot AI", "default_ai_provider": "automatic", "auto_fallback": true }
 ```
-All fields optional; only provided fields change. These are in-memory runtime overrides seeded from environment variables — they reset to the `.env`/environment values on restart.
+All fields optional; only provided fields change. These are in-memory runtime overrides seeded from environment variables - they reset to the `.env`/environment values on restart.
 
 ---
 

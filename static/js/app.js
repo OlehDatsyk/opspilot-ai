@@ -1,4 +1,4 @@
-/* OpsPilot AI — Frontend application logic (no build step, vanilla JS) */
+/* OpsPilot AI - Frontend application logic (no build step, vanilla JS) */
 
 const state = {
   page: 'dashboard',
@@ -42,7 +42,7 @@ function escapeHtml(str) {
 }
 function nl2br(str) { return escapeHtml(str).replace(/\n/g, '<br>'); }
 function fmtDate(str) {
-  if (!str) return '—';
+  if (!str) return '-';
   try {
     const d = new Date(str);
     if (isNaN(d.getTime())) return str;
@@ -50,7 +50,7 @@ function fmtDate(str) {
   } catch (e) { return str; }
 }
 function fmtDateTime(str) {
-  if (!str) return '—';
+  if (!str) return '-';
   try {
     const d = new Date(str);
     if (isNaN(d.getTime())) return str;
@@ -116,7 +116,7 @@ function providerPillHtml(result) {
   if (!result) return '';
   const label = result.provider_label || result.provider || 'AI';
   if (result.fallback_used) {
-    return `<span class="provider-pill fallback">&#8635; Fallback used: ${escapeHtml(label)} (originally tried ${escapeHtml(result.original_provider_label || result.original_provider || '—')})</span>`;
+    return `<span class="provider-pill fallback">&#8635; Fallback used: ${escapeHtml(label)} (originally tried ${escapeHtml(result.original_provider_label || result.original_provider || '-')})</span>`;
   }
   return `<span class="provider-pill">&#9679; Provider: ${escapeHtml(label)}</span>`;
 }
@@ -148,7 +148,7 @@ function renderPage(page) {
   };
   const fn = renderers[page];
   const content = document.getElementById('content');
-  content.innerHTML = '<div class="empty-state">Loading…</div>';
+  content.innerHTML = '<div class="empty-state">Loading...</div>';
   if (fn) fn().catch(err => {
     content.innerHTML = `<div class="panel"><strong>Something specific went wrong:</strong><br><span class="text-dim">${escapeHtml(err.message)}</span></div>`;
   });
@@ -263,7 +263,7 @@ function taskRow(t) {
   return `<tr data-id="${t.id}">
     <td><input type="checkbox" class="task-complete-cb" data-id="${t.id}" ${t.status === 'Completed' ? 'checked' : ''}></td>
     <td><strong>${escapeHtml(t.title)}</strong>${t.tags.length ? '<br>' + t.tags.map(tag => `<span class="tag-chip">${escapeHtml(tag)}</span>`).join('') : ''}</td>
-    <td class="text-dim">${escapeHtml(t.project_name || '—')}</td>
+    <td class="text-dim">${escapeHtml(t.project_name || '-')}</td>
     <td class="text-dim">${escapeHtml(t.assignee_name || 'Unassigned')}</td>
     <td>${badge(t.priority)}</td>
     <td>${badge(t.status)}${overdue ? ' <span class="text-faint" style="color:#f87171">overdue</span>' : ''}</td>
@@ -340,7 +340,7 @@ function openTaskModal(task, projects, team) {
   };
 }
 async function runAIPrioritize(taskId) {
-  openModal('AI Prioritize', '<div class="empty-state"><span class="spinner"></span> Analyzing task…</div>');
+  openModal('AI Prioritize', '<div class="empty-state"><span class="spinner"></span> Analyzing task...</div>');
   try {
     const result = await api('POST', '/api/ai/prioritize', withProvider({ task_id: taskId }));
     const t = result.task;
@@ -348,7 +348,7 @@ async function runAIPrioritize(taskId) {
       ${providerPillHtml(result)}
       <div class="ai-box mt-16">
         <h4>AI Recommendation</h4>
-        <p><strong>Priority:</strong> ${escapeHtml(t.ai_priority || '—')} &nbsp; <strong>Urgency:</strong> ${t.ai_urgency ?? '—'}/10 &nbsp; <strong>Estimated effort:</strong> ${t.ai_effort_hours ?? '—'} hours</p>
+        <p><strong>Priority:</strong> ${escapeHtml(t.ai_priority || '-')} &nbsp; <strong>Urgency:</strong> ${t.ai_urgency ?? '-'}/10 &nbsp; <strong>Estimated effort:</strong> ${t.ai_effort_hours ?? '-'} hours</p>
         <p><strong>Reason:</strong> ${nl2br(t.ai_reason)}</p>
       </div>
       <div class="modal-actions">
@@ -456,7 +456,7 @@ function openProjectModal(project, team) {
   };
 }
 async function runProjectReview(projectId) {
-  openModal('AI Project Review', '<div class="empty-state"><span class="spinner"></span> Reviewing project…</div>');
+  openModal('AI Project Review', '<div class="empty-state"><span class="spinner"></span> Reviewing project...</div>');
   try {
     const result = await api('POST', '/api/ai/project-review', withProvider({ project_id: projectId }));
     setModalBody(`${providerPillHtml(result)}<div class="ai-box mt-16">${nl2br(result.analysis)}</div><div class="modal-actions"><button class="btn btn-primary" id="closeBtn">Close</button></div>`);
@@ -538,7 +538,7 @@ function openMemberModal(member) {
 }
 async function runWorkloadAnalysis() {
   const box = document.getElementById('workloadAnalysis');
-  box.innerHTML = '<div class="panel"><div class="empty-state"><span class="spinner"></span> Analyzing team workload…</div></div>';
+  box.innerHTML = '<div class="panel"><div class="empty-state"><span class="spinner"></span> Analyzing team workload...</div></div>';
   try {
     const result = await api('POST', '/api/ai/workload-analysis', withProvider({}));
     box.innerHTML = `<div class="panel">${providerPillHtml(result)}<div class="ai-box mt-16"><h4>AI Workload Analysis</h4>${nl2br(result.analysis)}</div></div>`;
@@ -568,11 +568,11 @@ function meetingCard(m) {
   return `<div class="panel">
     <div class="flex-between"><h3 style="margin:0;">${escapeHtml(m.title)}</h3><span class="text-faint">${fmtDate(m.date)} ${escapeHtml(m.time || '')}</span></div>
     <div class="mt-8">${m.participants.map(p => `<span class="tag-chip">${escapeHtml(p)}</span>`).join('')}</div>
-    <p class="text-dim mt-8"><strong>Agenda:</strong> ${escapeHtml(m.agenda || '—')}</p>
+    <p class="text-dim mt-8"><strong>Agenda:</strong> ${escapeHtml(m.agenda || '-')}</p>
     ${m.ai_summary ? `<div class="ai-box mt-16">
       <h4>AI Summary</h4><p>${nl2br(m.ai_summary)}</p>
       ${m.ai_decisions ? `<p><strong>Decisions:</strong> ${nl2br(m.ai_decisions)}</p>` : ''}
-      ${m.ai_action_items && m.ai_action_items.length ? `<p><strong>Action Items:</strong></p><ul>${m.ai_action_items.map(a => `<li>${escapeHtml(a.item || a)} ${a.owner ? `— <em>${escapeHtml(a.owner)}</em>` : ''} ${a.deadline ? `(${escapeHtml(a.deadline)})` : ''}</li>`).join('')}</ul>` : ''}
+      ${m.ai_action_items && m.ai_action_items.length ? `<p><strong>Action Items:</strong></p><ul>${m.ai_action_items.map(a => `<li>${escapeHtml(a.item || a)} ${a.owner ? `- <em>${escapeHtml(a.owner)}</em>` : ''} ${a.deadline ? `(${escapeHtml(a.deadline)})` : ''}</li>`).join('')}</ul>` : ''}
       ${m.ai_follow_up ? `<p><strong>Follow-up:</strong> ${nl2br(m.ai_follow_up)}</p>` : ''}
     </div>` : ''}
     <div class="flex-gap mt-16">
@@ -615,7 +615,7 @@ function openMeetingModal(meeting) {
   };
 }
 async function runMeetingAnalysis(id) {
-  openModal('AI Meeting Analysis', '<div class="empty-state"><span class="spinner"></span> Analyzing meeting notes…</div>');
+  openModal('AI Meeting Analysis', '<div class="empty-state"><span class="spinner"></span> Analyzing meeting notes...</div>');
   try {
     const result = await api('POST', '/api/ai/meeting-analysis', withProvider({ meeting_id: id }));
     setModalBody(`${providerPillHtml(result)}<div class="ai-box mt-16">Analysis saved. Action items were automatically converted into tasks (see Automation Logs).</div><div class="modal-actions"><button class="btn btn-primary" id="closeBtn">Close</button></div>`);
@@ -649,7 +649,7 @@ function goalCard(g) {
     <p class="text-dim mt-8">${escapeHtml(g.description || '')}</p>
     ${progressBar(g.progress, progressColor(g.progress))}
     <div class="flex-between text-faint mt-8" style="font-size:12px;"><span>${g.current_value} / ${g.target} ${escapeHtml(g.unit || '')}</span><span>Deadline: ${fmtDate(g.deadline)}</span></div>
-    <div class="text-faint mt-8" style="font-size:12px;">Owner: ${escapeHtml(g.owner || '—')}</div>
+    <div class="text-faint mt-8" style="font-size:12px;">Owner: ${escapeHtml(g.owner || '-')}</div>
     ${g.ai_analysis ? `<div class="ai-box mt-16">${nl2br(g.ai_analysis)}</div>` : ''}
     <div class="flex-gap mt-16">
       <button class="btn btn-sm btn-ai" id="kpi_${g.id}">AI KPI Analysis</button>
@@ -693,7 +693,7 @@ function openGoalModal(goal) {
   };
 }
 async function runKpiAnalysis(id) {
-  openModal('AI KPI Analysis', '<div class="empty-state"><span class="spinner"></span> Analyzing KPI performance…</div>');
+  openModal('AI KPI Analysis', '<div class="empty-state"><span class="spinner"></span> Analyzing KPI performance...</div>');
   try {
     const result = await api('POST', '/api/ai/kpi-analysis', withProvider({ goal_id: id }));
     setModalBody(`${providerPillHtml(result)}<div class="ai-box mt-16">${nl2br(result.analysis)}</div><div class="modal-actions"><button class="btn btn-primary" id="closeBtn">Close</button></div>`);
@@ -735,7 +735,7 @@ function riskRow(r) {
     <td class="risk-matrix-score">${r.risk_score}</td>
     <td><span class="badge ${levelClass}">${r.risk_level}</span></td>
     <td>${badge(r.status)}</td>
-    <td class="text-dim">${escapeHtml(r.owner || '—')}</td>
+    <td class="text-dim">${escapeHtml(r.owner || '-')}</td>
     <td class="flex-gap">
       <button class="btn btn-sm btn-ai" id="analyze_r_${r.id}">AI Analysis</button>
       <button class="btn btn-sm" id="edit_r_${r.id}">Edit</button>
@@ -756,7 +756,7 @@ function openRiskModal(risk) {
     </div>
     <div class="form-field"><label>Mitigation Plan</label><textarea id="f_mitigation">${escapeHtml(risk?.mitigation_plan || '')}</textarea></div>
     <div class="modal-actions"><button class="btn" id="cancelBtn">Cancel</button><button class="btn btn-primary" id="saveBtn">${isEdit ? 'Save Changes' : 'Create Risk'}</button></div>
-    <p class="text-faint mt-8" style="font-size:11.5px;">Risks scoring 10+ (probability × impact) automatically trigger AI mitigation analysis on save.</p>
+    <p class="text-faint mt-8" style="font-size:11.5px;">Risks scoring 10+ (probability x impact) automatically trigger AI mitigation analysis on save.</p>
   `);
   document.getElementById('cancelBtn').onclick = closeModal;
   document.getElementById('saveBtn').onclick = async () => {
@@ -779,7 +779,7 @@ function openRiskModal(risk) {
   };
 }
 async function runRiskAnalysis(id) {
-  openModal('AI Risk Analysis', '<div class="empty-state"><span class="spinner"></span> Analyzing risk…</div>');
+  openModal('AI Risk Analysis', '<div class="empty-state"><span class="spinner"></span> Analyzing risk...</div>');
   try {
     const result = await api('POST', '/api/ai/risk-analysis', withProvider({ risk_id: id }));
     setModalBody(`${providerPillHtml(result)}<div class="ai-box mt-16">${nl2br(result.analysis)}</div><div class="modal-actions"><button class="btn btn-primary" id="closeBtn">Close</button></div>`);
@@ -815,10 +815,10 @@ function ideaCard(i) {
   return `<div class="panel">
     <div class="flex-between"><h3 style="margin:0;">${escapeHtml(i.title)}</h3>${badge(i.estimated_difficulty)}</div>
     <p class="text-dim mt-8">${escapeHtml(i.description || '')}</p>
-    <div class="text-faint" style="font-size:12px;">Target: ${escapeHtml(i.target_customer || '—')}</div>
+    <div class="text-faint" style="font-size:12px;">Target: ${escapeHtml(i.target_customer || '-')}</div>
     ${i.ai_overall_score !== null && i.ai_overall_score !== undefined ? `
       <div class="ai-box mt-16">
-        <h4>AI Evaluation — Overall Score: ${i.ai_overall_score}/10</h4>
+        <h4>AI Evaluation - Overall Score: ${i.ai_overall_score}/10</h4>
         ${scoreRow('Market Potential', i.ai_market_potential)}
         ${scoreRow('Difficulty', i.ai_difficulty_score)}
         ${scoreRow('Business Value', i.ai_business_value)}
@@ -864,10 +864,10 @@ function openIdeaModal(idea) {
   };
 }
 async function runIdeaEvaluation(id) {
-  openModal('Evaluate Idea', '<div class="empty-state"><span class="spinner"></span> Evaluating idea…</div>');
+  openModal('Evaluate Idea', '<div class="empty-state"><span class="spinner"></span> Evaluating idea...</div>');
   try {
     const result = await api('POST', '/api/ai/idea-evaluation', withProvider({ idea_id: id }));
-    setModalBody(`${providerPillHtml(result)}<div class="ai-box mt-16">Evaluation complete — overall score: ${result.idea.ai_overall_score}/10.</div><div class="modal-actions"><button class="btn btn-primary" id="closeBtn">Close</button></div>`);
+    setModalBody(`${providerPillHtml(result)}<div class="ai-box mt-16">Evaluation complete - overall score: ${result.idea.ai_overall_score}/10.</div><div class="modal-actions"><button class="btn btn-primary" id="closeBtn">Close</button></div>`);
     document.getElementById('closeBtn').onclick = () => { closeModal(); renderPage('ideas'); };
   } catch (e) { aiErrorModal(e); }
 }
@@ -912,11 +912,11 @@ function providerCard(key, p) {
 }
 async function testProvider(key) {
   const resultEl = document.getElementById(`result_${key}`);
-  resultEl.innerHTML = '<span class="spinner"></span> Testing…';
+  resultEl.innerHTML = '<span class="spinner"></span> Testing...';
   try {
     const r = await api('POST', `/api/ai/test/${key}`);
     if (r.success) {
-      resultEl.innerHTML = `<span class="status-dot online"></span>Available — ${r.response_time_ms}ms<br><span class="text-faint">${escapeHtml(r.message)}</span>`;
+      resultEl.innerHTML = `<span class="status-dot online"></span>Available - ${r.response_time_ms}ms<br><span class="text-faint">${escapeHtml(r.message)}</span>`;
     } else {
       resultEl.innerHTML = `<span class="status-dot ${r.status === 'not_configured' ? 'offline' : 'err'}"></span>${escapeHtml(r.message)}`;
     }
@@ -930,9 +930,9 @@ function logRow(l) {
     <td>${escapeHtml(l.provider)}</td>
     <td>${escapeHtml(l.operation)}</td>
     <td>${l.success ? '<span class="badge badge-completed">Success</span>' : '<span class="badge badge-failed">Failed</span>'}</td>
-    <td>${l.response_time_ms ? Math.round(l.response_time_ms) + 'ms' : '—'}</td>
+    <td>${l.response_time_ms ? Math.round(l.response_time_ms) + 'ms' : '-'}</td>
     <td>${l.fallback_used ? 'Yes' : 'No'}</td>
-    <td class="text-faint">${escapeHtml(l.error_type || '—')}</td>
+    <td class="text-faint">${escapeHtml(l.error_type || '-')}</td>
   </tr>`;
 }
 
@@ -972,12 +972,12 @@ function automationLogRow(l) {
     <td class="text-dim" style="max-width:220px;">${escapeHtml(l.trigger)}</td>
     <td class="text-dim">${fmtDateTime(l.started_at)}</td>
     <td>${badge(l.status)}</td>
-    <td>${escapeHtml(l.ai_provider_used || '—')}</td>
-    <td class="text-faint" style="max-width:320px;">${escapeHtml(l.result || '—')}</td>
+    <td>${escapeHtml(l.ai_provider_used || '-')}</td>
+    <td class="text-faint" style="max-width:320px;">${escapeHtml(l.result || '-')}</td>
   </tr>`;
 }
 async function runAutomation(key) {
-  toast('Running automation…');
+  toast('Running automation...');
   try {
     const result = await api('POST', '/api/automations/run', withProvider({ name: key }));
     toast('Automation completed.', 'success');
@@ -1078,7 +1078,7 @@ function openAssistant() {
     <div class="chip-row" id="assistantChips">
       ${['What should the team focus on today?','Which projects are at risk?','Which tasks should I prioritize?','What are our biggest operational risks?','How can we improve our current workflow?','What should we discuss in our next meeting?'].map(q => `<div class="chip-btn" data-q="${escapeHtml(q)}">${escapeHtml(q)}</div>`).join('')}
     </div>
-    <div class="form-field"><textarea id="assistantInput" placeholder="Ask about your tasks, projects, risks, goals…"></textarea></div>
+    <div class="form-field"><textarea id="assistantInput" placeholder="Ask about your tasks, projects, risks, goals..."></textarea></div>
     <div class="modal-actions"><button class="btn btn-primary" id="askBtn">Ask</button></div>
     <div id="assistantAnswer" class="mt-16"></div>
   `, { wide: true });
@@ -1089,7 +1089,7 @@ function openAssistant() {
     const q = document.getElementById('assistantInput').value.trim();
     if (!q) { toast('Enter a question first.', 'error'); return; }
     const answerBox = document.getElementById('assistantAnswer');
-    answerBox.innerHTML = '<div class="empty-state"><span class="spinner"></span> Thinking…</div>';
+    answerBox.innerHTML = '<div class="empty-state"><span class="spinner"></span> Thinking...</div>';
     try {
       const result = await api('POST', '/api/ai/assistant', withProvider({ question: q }));
       answerBox.innerHTML = `${providerPillHtml(result)}<div class="ai-box mt-16">${nl2br(result.answer)}</div>`;
