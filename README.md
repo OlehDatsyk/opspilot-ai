@@ -65,16 +65,16 @@ GEMINI_API_KEY=
 
 ```
 ops-pilot-ai/
-├── app.py FastAPI application & all API routes
-├── schemas.py Pydantic request/response models
+├── app.py                     FastAPI application & all API routes
+├── schemas.py                 Pydantic request/response models
 ├── requirements.txt / .env.example / .gitignore / render.yaml
 ├── Start App.bat / Start App (Mac)
-├── database/ Engine, session, auto-init, demo seed
-├── models/ One SQLAlchemy model per entity
-├── services/ AI router, 3 provider clients, business logic, automations, analytics
-├── templates/index.html App shell
-├── static/ css/, js/ (app.js + vendored Chart.js)
-└── data/ opspilot.db, created automatically
+├── database/                  Engine, session, auto-init, demo seed
+├── models/                    One SQLAlchemy model per entity
+├── services/                  AI router, 3 provider clients, business logic, automations, analytics
+├── templates/index.html       App shell
+├── static/                    css/, js/ (app.js + vendored Chart.js)
+└── data/                      opspilot.db, created automatically
 ```
 
 ## Security

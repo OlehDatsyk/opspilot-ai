@@ -65,12 +65,12 @@ If you'd rather not use the start scripts:
 python3 -m venv venv
 
 # Activate it:
-source venv/bin/activate # macOS/Linux
-venv\Scripts\activate # Windows (Command Prompt)
-venv\Scripts\Activate.ps1 # Windows (PowerShell)
+source venv/bin/activate        # macOS/Linux
+venv\Scripts\activate           # Windows (Command Prompt)
+venv\Scripts\Activate.ps1       # Windows (PowerShell)
 
 pip install -r requirements.txt
-cp .env.example .env # Windows: copy .env.example .env
+cp .env.example .env            # Windows: copy .env.example .env
 # edit .env with your API keys (optional)
 
 uvicorn app:app --host 127.0.0.1 --port 8000 --reload
@@ -124,6 +124,7 @@ You can configure one, two, or all three providers. Go to the **AI Operations Ce
 | AI actions say "All configured AI providers are unavailable" | Your key(s) are present but invalid/expired/out of quota - check the AI Operations Center's Test buttons for the specific reason per provider |
 | Port 8000 already in use | Stop whatever else is using it, or edit the `--port` value in the start script / your manual `uvicorn` command |
 | Database looks stale/corrupted | Stop the server, delete `data/opspilot.db`, restart - a fresh database with demo data will be created |
+| Render build fails on `pydantic-core` / mentions `maturin`, `cargo`, or `Read-only file system` | Render is building with a Python version (e.g. 3.14) that doesn't have a prebuilt wheel for `pydantic-core`, so it tries to compile it and fails. Add an environment variable `PYTHON_VERSION=3.11.9` in the Render dashboard (Environment tab), then redeploy with **Manual Deploy -> Clear build cache & deploy**. The repo also includes a `runtime.txt` pinning Python 3.11.9 as a fallback. |
 
 ## Uploading to GitHub
 
