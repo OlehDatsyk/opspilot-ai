@@ -1,5 +1,9 @@
 # OpsPilot AI
 
+> **Live demo:** [opspilot-ai-7mw7.onrender.com](https://opspilot-ai-7mw7.onrender.com) · **Repository:** [OlehDatsyk/opspilot-ai](https://github.com/OlehDatsyk/opspilot-ai)
+>
+> Hosted on Render's free plan, so the first visit after a quiet spell can take up to a minute while the service wakes up.
+
 **Intelligent Startup Operations** - an AI-powered operations management platform for early-stage startups.
 
 OpsPilot AI is a full-stack web application that helps a small team manage tasks, projects, people, meetings, goals/KPIs, risks, and business ideas, with AI woven directly into the operational workflow - not bolted on as a separate chatbot. Three independent AI providers (OpenAI, Anthropic Claude, and Google Gemini) power the platform's analysis features, with automatic, transparent fallback if one provider is unavailable.
